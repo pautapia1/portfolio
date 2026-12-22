@@ -1,138 +1,606 @@
-<div align="center">
-  <h1 style="color: #3b82f6;">✦ Paula Tapia ✦</h1>
-  <h3 style="color: #1e293b;">Senior QA Automation</h3>
-  <p>
-    <a href="mailto:pautapia1@email.com" style="color: #3b82f6;">📧 pautapia1@email.com</a> |
-    <a href="https://linkedin.com/in/paula-tapia-2b8555111" style="color: #3b82f6;">🔗 LinkedIn</a>
-  </p>
-</div>
+# QA Automation Practical Case
+## Coupon Management and Regression Testing Strategy
+
+**Paula Tapia | Senior QA Automation**
+
+Java · Maven · Karate · Jenkins · REST API · Git · Jira/Xray · CI/CD · Claude AI
 
 ---
 
-## <span style="color: #3b82f6;">🎯 About Me</span>
+## 1. Project Overview
 
-Senior QA Automation, specialist in **backend automation with Karate Framework**, continuous integration, and API testing.  
-I combine solid technical skills (Java, SQL Server, Jenkins) with the active use of **artificial intelligence tools** to accelerate test development, generate documentation, and optimize CI/CD pipelines.
+This practical case presents a QA strategy for validating coupon management and promotional code functionality in an e-commerce application.
 
----
+The objective is to demonstrate an end-to-end software quality approach, covering functional analysis, test design, test automation, regression testing, impact analysis, continuous integration, and test result management.
 
-## <span style="color: #3b82f6;">💼 Work Experience</span>
+The approach combines functional testing, API testing, regression testing, risk analysis, and AI-assisted test automation.
 
-### <span style="color: #3b82f6;">Win Systems</span> (Remote)
+### Objectives
 
-**QA Automation Engineer** – *Jan 2023 – Present*
-
-- Technical leadership in backend automation using **Karate Framework**, **Java**, and **Microsoft SQL Server**.
-- Development and maintenance of automated scripts integrated into **Jenkins CI/CD** pipelines.
-- Implementation of load testing with **Gatling** within functional Karate suites.
-- Collaboration with cross-functional teams to improve system coverage and reliability.
-- **Skills:** Karate Framework, Java, Maven, Jenkins, CI/CD pipelines, Gatling, JavaScript, Microsoft SQL Server, Test Automation, Agile, Gherkin, API Testing, Postman, SOAPUI.
-
-**Senior QA Analyst** – *Jun 2017 – Jan 2023 (5 years 8 months)*
-
-- Design and execution of manual and automated backend test cases.
-- Data validation using **JSON** and complex queries in **Microsoft SQL Server**.
-- Support for continuous integration strategies and QA process improvement.
-- **Skills:** QA Analysis, Microsoft SQL Server, JSON, Regression Testing, API Validation, Agile Methodologies.
+- Validate business rules related to promotional coupons.
+- Identify positive, negative, and boundary test scenarios.
+- Design and automate API tests using Karate.
+- Define a risk-based regression testing strategy.
+- Integrate automated test execution into Jenkins.
+- Manage test results and defects through Jira/Xray.
+- Use Claude AI to support test design and automated test generation.
 
 ---
 
-### <span style="color: #3b82f6;">Accenture</span> (Rosario, Santa Fe)
+## 2. Functional Analysis
 
-**QA & Functional Analyst | Software Engineering Associate** – *2014 – 2017 (3 years)*
+### Feature: Apply a promotional coupon
 
-- Functional analysis and quality testing in enterprise environments.
-- Test automation for **SAP** using **HP Quality Center (HPQC)**.
-- Training in **Oracle SQL TRANSACT** and continuous integration testing.
-- **Skills:** Microsoft SQL Server, Scrum, SAP Automation, Oracle SQL, QA Testing, Continuous Integration.
+The application allows customers to apply promotional codes to their shopping carts, provided that specific business conditions are met.
 
----
+**Business rules:**
 
-### <span style="color: #3b82f6;">Freelance / Independent Consultant</span> (Posadas, Misiones)
+| Rule | Description |
+|---|---|
+| Valid code | The coupon must exist and be active. |
+| Validity period | The current date must be within the coupon's validity period. |
+| Minimum purchase | The cart total must meet the required minimum amount. |
+| Usage limit | The coupon must not have exceeded its maximum usage limit. |
+| Compatibility | The coupon must be compatible with the products in the cart. |
+| User eligibility | The customer must meet the coupon eligibility requirements. |
+| Discount application | The discount must be calculated correctly. |
 
-**Systems Analyst & Developer** – *Aug 2008 – May 2014 (5 years 10 months)*
+### Identified risks
 
-- Standalone software development in **Visual .NET 2008** and mobile apps with **AppInventor**.
-- Websites using **PHP**, **MySQL**, **AJAX**, **JavaScript**, **WordPress**, **Joomla**.
-- Object-oriented programming in **Java** and **Visual Studio**.
-- Administration of **Linux (Fedora, Ubuntu)** servers and PC repair services.
-- Advanced knowledge in **SQL**, **Transact-SQL**, **C++**, **QBasic**, **Cobol**, and **Clipper5**.
-
----
-
-## <span style="color: #3b82f6;">🚀 Featured Projects</span>
-
-### <span style="color: #3b82f6;">Day Care Center Management</span> – *2025*
-
-| Area | Technologies |
-|------|--------------|
-| **Backend** | Java Spring Boot, JPA, Hibernate, Maven, JWT, Swagger |
-| **Frontend** | Vue.js, JavaScript |
-| **Database** | MySQL |
-| **Automation** | Karate Framework, MySQL Driver, Maven |
-
-**Repositories:**
-- [🔗 Backend + Frontend](https://github.com/pautapia1/day-care-center-repository)
-- [🔗 Karate Tests](https://github.com/pautapia1/day-care-center-karate)
-- [🔗 PilotAI – AI Analysis](https://github.com/pautapia1/PilotAI)
+- Expired coupons being accepted.
+- Incorrect discount calculations.
+- Simultaneous application of incompatible promotions.
+- Concurrency issues when multiple customers use the same coupon.
+- Date, time zone, or usage limit inconsistencies.
+- Differences between the cart total and the final order amount.
 
 ---
 
-### <span style="color: #3b82f6;">Other Technical Projects</span>
+## 3. Test Design
 
-- **PyTest + Selenium with Page Object Model (POM):** E2E framework that improves reusability and maintenance.
-- **Gatling + Karate Integration:** Proprietary solution combining functional and performance testing in the same suite.
-- **Automated CI/CD:** Pipelines for API and backend testing.
+Test design is based on functional testing techniques, risk analysis, and acceptance criteria.
 
----
+### Testing techniques
 
-## <span style="color: #3b82f6;">🛠️ Tools and Technologies</span>
+- Equivalence Partitioning.
+- Boundary Value Analysis.
+- Decision Tables.
+- Business Rule Testing.
+- Pairwise Testing.
+- Positive and Negative Testing.
 
-| Category | Technologies |
-|-----------|-------------|
-| **Test Automation** | Karate Framework, Selenium, PyTest, Cucumber, Gatling, SOAPUI, Postman |
-| **Programming Languages** | Java, JavaScript, Python, Scala, C#, Visual .NET, PHP, C++, Cobol |
-| **Backend Development** | Java, Spring Boot, JPA, Hibernate, REST APIs, JWT, Swagger, Maven, Microservices |
-| **Frontend** | Vue.js, JavaScript, AJAX, WordPress, Joomla |
-| **Databases** | Microsoft SQL Server, MySQL, Oracle SQL, Transact-SQL |
-| **DevOps & CI/CD** | Jenkins, Git, GitHub, Bitbucket, Maven, CI/CD Pipelines |
-| **Platforms & IDEs** | AWS, IntelliJ IDEA, PyCharm, VS Code, XAMPP, Linux (Fedora, Ubuntu) |
-| **QA Processes** | REST API Testing, E2E Testing, Smoke Testing, Test Case Creation, Bug Reporting, Gherkin |
-| **Methodologies** | Agile, Scrum, Software Testing, Documentation, OOP |
-| **AI Tools (Active Use)** | ChatGPT, DeepSeek, GitHub Copilot, Gemini, Antigravity, Cloud |
+### Test scenario examples
 
-> <span style="color: #475569;">📌 **Note on AI Tools:**</span> I actively use these tools for test code generation, refactoring, automatic documentation, assisted debugging, and pipeline optimization. They are productivity multipliers in my daily workflow.
+| ID | Scenario | Expected Result |
+|---|---|---|
+| TC-001 | Apply a valid coupon | Coupon successfully applied. |
+| TC-002 | Apply a non-existing coupon | Error message returned. |
+| TC-003 | Apply an expired coupon | Application rejected. |
+| TC-004 | Cart total below minimum amount | Application rejected. |
+| TC-005 | Coupon has reached its usage limit | Application rejected. |
+| TC-006 | Apply an incompatible coupon | Application rejected. |
+| TC-007 | Apply a valid coupon at the purchase threshold | Discount calculated correctly. |
+| TC-008 | Reuse a single-use coupon | Second application rejected. |
 
----
+### Acceptance criteria example
 
-## <span style="color: #3b82f6;">📚 Education and Certifications</span>
+**User Story**
 
-- **Systems Analyst** – [University / Institute]
-- **Programmer** – [Institution]
-- **French B1** – TEF Les Français Des Affaires
-- **Continuous training:** Oracle SQL, Agile Testing, Karate Advanced
+As a customer, I want to apply a promotional code to my shopping cart so that I can receive a discount on my purchase.
 
----
+**Acceptance criteria:**
 
-## <span style="color: #3b82f6;">🌐 Languages</span>
-
-| Language | Level | Conversation | Reading | Writing | Certification |
-|--------|-------|--------------|---------|-----------|----------------|
-| Spanish | Native | Native | Native | Native | - |
-| English | A2 | Basic | Intermediate | Basic | - |
-| French | B1 | Intermediate | Intermediate | Intermediate | TEF Les Français Des Affaires |
-| Portuguese | A2 | Basic | Intermediate | Basic | - |
+1. The system must verify that the coupon exists.
+2. The coupon must be within its validity period.
+3. The cart total must meet the minimum purchase requirement.
+4. The discount must be calculated according to the configured business rules.
+5. The system must clearly explain why a coupon cannot be applied.
 
 ---
 
-## <span style="color: #3b82f6;">🤝 Collaborations</span>
+## 4. Test Automation with Karate
 
-**María Tapia** – Illustrator and Graphic Designer  
-[🎨 Behance Portfolio](https://www.behance.net/mariatapia2)  
-*Occasional collaborations on projects requiring integration of design and development.*
+### Objective
+
+Automate functional validations of the coupon API using Karate, Java, and Maven.
+
+Test automation makes it possible to execute scenarios independently, reuse test data, and validate both HTTP responses and business rules.
+
+### Automated test scenario example
+
+```gherkin
+Feature: Coupon API - Apply coupon
+
+  Background:
+    * url baseUrl
+    * def couponCode = 'SUMMER2026'
+
+  @coupon @smoke
+  Scenario: Apply a valid coupon
+    Given path 'coupons', couponCode, 'apply'
+    And request
+      """
+      {
+        "cartId": "CART-001",
+        "userId": "USER-001"
+      }
+      """
+    When method post
+    Then status 200
+    And match response.applied == true
+    And match response.discount == '#number'
+    And match response.finalAmount == '#number'
+```
+
+*Illustrative example: endpoint, data, and response contract must be adapted to the actual API implementation.*
+
+### Best practices
+
+- Separate configuration, test data, and scenarios.
+- Reuse common functions and components.
+- Validate HTTP status codes and JSON structures.
+- Use tags to organize test execution.
+- Keep scenarios independent.
+- Manage test data and environments.
+- Maintain execution evidence and reports.
+
+### Suggested project structure
+
+```text
+src
+ └── test
+     ├── java
+     │   └── examples
+     │       └── CouponRunner.java
+     └── resources
+         ├── features
+         │   └── coupons
+         │       ├── apply-coupon.feature
+         │       ├── invalid-coupon.feature
+         │       └── coupon-expiration.feature
+         ├── data
+         │   └── coupons.json
+         └── karate-config.js
+
+pom.xml
+Jenkinsfile
+```
 
 ---
 
-<div align="center">
-  <a href="https://github.com/pautapia1/portfolio/blob/main/README.md" style="background-color: #4A90E2; color: white; padding: 8px 16px; text-decoration: none; border-radius: 25px; display: inline-block; font-weight: bold; margin: 0 5px;">🔙 Back to menu</a>
-</div>
+## 5. AI-Assisted Test Generation with Claude AI
+
+Artificial intelligence can be incorporated into the QA process as a supporting tool for requirements analysis, test scenario design, and automated script generation.
+
+In this approach, Claude and Claude Code are used to transform functional requirements into concrete test proposals, while technical review and validation remain the responsibility of the QA professional.
+
+### Workflow
+
+```mermaid
+flowchart TD
+    A[User Story and Acceptance Criteria] --> B[Analysis with Claude]
+    B --> C[Test Scenario Identification]
+    C --> D[Test Case Generation]
+    D --> E[Karate Script Generation]
+    E --> F[QA Technical Review]
+    F --> G[Automated Execution]
+    G --> H[Results Analysis]
+    H --> I[Coverage and Documentation Update]
+```
+
+### Practical example: generating a specific test
+
+**Input provided to Claude**
+
+User Story:
+
+As a customer, I want to apply a promotional coupon to my shopping cart to receive a discount.
+
+Acceptance criteria:
+
+- The coupon must exist and be active.
+- The cart must meet the minimum purchase amount.
+- The discount must be calculated correctly.
+- If the coupon has expired, the API must reject the request.
+
+**Test generation prompt**
+
+```text
+Act as a Senior QA Automation Specialist.
+
+Analyze the user story and acceptance criteria.
+
+I need you to generate one specific test case:
+
+Test: Reject the application of an expired coupon.
+
+Generate the following:
+
+1. Test ID and title.
+2. Test objective.
+3. Preconditions.
+4. Test data.
+5. Execution steps.
+6. Expected result.
+7. API validations.
+8. Automated test script using Karate.
+
+Technical requirements:
+- Use native Karate syntax.
+- Do not use Selenium.
+- Validate HTTP status and JSON response.
+- Keep the scenario independent.
+- Do not invent fields or API contracts that have not been defined.
+- If information is missing, specify what needs to be confirmed.
+
+The output must be clear, reusable, and suitable for test automation.
+```
+
+### Expected output: generated test case
+
+| Field | Definition |
+|---|---|
+| ID | TC-003 |
+| Title | Reject the application of an expired coupon |
+| Objective | Validate coupon expiration rules. |
+| Precondition | A coupon exists with an expiration date in the past. |
+| Test data | Code: EXPIRED2026 |
+| Action | Send a request to apply the coupon. |
+| Expected result | The API rejects the application and reports that the coupon has expired. |
+
+### Example of a generated Karate script
+
+```gherkin
+Feature: Coupon API - Expired coupon
+
+  Background:
+    * url baseUrl
+
+  @coupon @negative @regression
+  Scenario: Reject an expired coupon
+    Given path 'coupons', 'EXPIRED2026', 'apply'
+    And request
+      """
+      {
+        "cartId": "CART-001",
+        "userId": "USER-001"
+      }
+      """
+    When method post
+    Then status 400
+    And match response.applied == false
+    And match response.message contains 'expired'
+```
+
+*Illustrative generated code. HTTP status codes and field names must be adapted to the actual API contract.*
+
+### Human review and validation
+
+AI-generated tests must not be added to the test repository without technical review.
+
+Before integrating a test, the QA professional should:
+
+- Verify that the scenario matches the acceptance criteria.
+- Confirm that test data and API contracts are correct.
+- Review assertions and expected results.
+- Ensure that the scenario has no dependencies on other tests.
+- Execute the test and validate its behavior.
+- Check that it adds meaningful coverage without duplicating existing scenarios.
+
+### Potential Claude Code applications
+
+- Analyze user stories and acceptance criteria.
+- Suggest positive, negative, and boundary scenarios.
+- Generate Karate scripts from approved test cases.
+- Review existing scripts and identify potential gaps.
+- Detect duplicate test scenarios.
+- Suggest test coverage improvements.
+- Analyze execution errors and application logs.
+- Support automated test documentation.
+
+---
+
+## 6. Regression Testing Strategy
+
+The regression strategy is defined according to the scope of the change, affected components, and functional risk.
+
+### Execution types
+
+| Type | Objective | Scope |
+|---|---|---|
+| Smoke | Validate critical functionality. | Essential tests. |
+| Targeted | Validate affected components. | Tests selected through impact analysis. |
+| Full Regression | Validate overall application behavior. | Complete regression suite. |
+
+### Retesting vs. Regression Testing
+
+**Retesting**
+
+Verifies that a specific defect has been successfully fixed.
+
+**Regression Testing**
+
+Verifies that code changes have not negatively affected existing functionality.
+
+### Regression test selection example
+
+| Change | Recommended tests |
+|---|---|
+| Discount calculation update | Discount calculation, boundaries, and cart validation. |
+| Coupon validity update | Active and expired coupons. |
+| Usage limit update | Maximum usage and concurrency. |
+| API modification | Contract validation, business rules, and integration regression. |
+
+Test selection should be based on impact analysis and the relationship between modified components and existing test scenarios.
+
+---
+
+## 7. Code Change Impact Analysis
+
+Impact analysis helps identify which tests should be executed when a specific part of the application changes.
+
+### Example
+
+Modified component:
+
+```text
+CouponValidationService.java
+```
+
+Potentially affected components:
+
+```text
+Coupon API
+    |
+    ├── CouponValidationService
+    ├── Cart Service
+    ├── Promotion Service
+    └── Order Service
+```
+
+### Related test scenarios
+
+- Active coupon validation.
+- Expired coupon validation.
+- Minimum purchase requirement.
+- Maximum usage limits.
+- Promotion compatibility.
+- Discount calculation.
+- Cart total update.
+- Order persistence.
+
+### Objective
+
+Avoid unnecessary test executions without compromising coverage of affected functionality.
+
+Impact analysis can be supported by:
+
+- Pull Requests and code differences.
+- Component dependencies.
+- Karate tags.
+- Traceability between requirements and test cases.
+- Defect history.
+- Previous execution results.
+
+---
+
+## 8. CI/CD Integration with Jenkins
+
+Automated testing is integrated into Jenkins to enable controlled and repeatable test execution.
+
+### Execution workflow
+
+```mermaid
+flowchart TD
+    A[Git / Bitbucket] --> B[Jenkins]
+    B --> C[Checkout]
+    C --> D[Maven]
+    D --> E[Karate Tests]
+    E --> F[Generate Reports]
+    F --> G[Analyze Results]
+    G --> H[Jira / Xray]
+```
+
+### Jenkinsfile example
+
+```groovy
+pipeline {
+    agent any
+
+    parameters {
+        choice(
+            name: 'TEST_SCOPE',
+            choices: ['SMOKE', 'TARGETED', 'FULL'],
+            description: 'Test execution scope'
+        )
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Compile') {
+            steps {
+                sh 'mvn clean compile'
+            }
+        }
+
+        stage('Execute Tests') {
+            steps {
+                script {
+                    def testTag = ''
+
+                    if (params.TEST_SCOPE == 'SMOKE') {
+                        testTag = '@smoke'
+                    } else if (params.TEST_SCOPE == 'TARGETED') {
+                        testTag = '@coupon'
+                    } else {
+                        testTag = '@regression'
+                    }
+
+                    sh """
+                        mvn test \
+                        -Dkarate.options="--tags ${testTag}"
+                    """
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            archiveArtifacts(
+                artifacts: 'target/karate-reports/**',
+                allowEmptyArchive: true
+            )
+
+            junit(
+                testResults: '**/surefire-reports/*.xml',
+                allowEmptyResults: true
+            )
+        }
+    }
+}
+```
+
+*Illustrative example for a Linux Jenkins agent. Windows agents require adapting `sh` commands to `bat` or PowerShell. Tags and report paths must match the actual project configuration.*
+
+### Quality Gates
+
+- Successful execution of critical scenarios.
+- No blocking errors.
+- Test report availability.
+- Identification of failed scenarios.
+- Defect tracking.
+- Result verification before promoting a release.
+
+---
+
+## 9. Jira/Xray Integration and Test Result Management
+
+Jira/Xray integration provides traceability between requirements, test cases, and automated test executions.
+
+### Integration workflow
+
+```mermaid
+flowchart TD
+    A[Jenkins] --> B[Karate Execution]
+    B --> C[cucumber.json]
+    C --> D[info.json]
+    D --> E[Xray API]
+    E --> F[Test Execution]
+    F --> G[Test Plan / Test Cases]
+    G --> H[Results and Traceability]
+```
+
+### Managed information
+
+| Element | Purpose |
+|---|---|
+| Test Plan | Group and organize planned tests. |
+| Test Case | Identify individual test cases. |
+| Test Execution | Record an automated test execution. |
+| Cucumber Report | Provide scenario execution results. |
+| info.json | Include additional execution information. |
+| Defect | Record and track identified issues. |
+
+### Integration information example
+
+`info.json`
+
+```json
+{
+  "fields": {
+    "project": {
+      "key": "QA"
+    },
+    "summary": "Automated Coupon Regression",
+    "description": "Execution triggered by Jenkins",
+    "labels": [
+      "automation",
+      "karate",
+      "regression"
+    ]
+  },
+  "xrayFields": {
+    "testPlanKey": "QA-100",
+    "testEnvironments": [
+      "QA"
+    ]
+  }
+}
+```
+
+Automated test cases can be associated through Test Case identifiers included in tags or integration configuration, depending on the mechanism used by the project.
+
+### Test report analysis
+
+After each execution, the following information is reviewed:
+
+- Passed and failed scenarios.
+- Assertion errors.
+- Infrastructure or availability errors.
+- Test data failures.
+- Differences compared with previous executions.
+- Impact on functional coverage.
+
+### Defect reporting and tracking
+
+When a failure is detected, the QA professional should analyze the available evidence before creating a defect.
+
+Recommended information:
+
+| Field | Description |
+|---|---|
+| Summary | Brief description of the issue. |
+| Environment | Environment where the issue occurred. |
+| Test Case | Related test case. |
+| Steps | Steps to reproduce the issue. |
+| Expected Result | Expected behavior. |
+| Actual Result | Observed behavior. |
+| Evidence | Logs, API response, and reports. |
+| Severity / Priority | Classification of the impact. |
+
+The objective is to facilitate issue reproduction, root cause analysis, and traceability between defects and automated tests.
+
+---
+
+## 10. Additional Quality Considerations
+
+Beyond functional validation, other important quality aspects are considered.
+
+### Concurrency
+
+Validate system behavior when multiple users attempt to use a coupon with a limited number of available uses.
+
+### Security
+
+Verify that users cannot apply coupons for which they are not authorized.
+
+### Dates and Time Zones
+
+Validate start and expiration dates, including time boundaries and time zone differences.
+
+### Performance
+
+Use Gatling to evaluate response times and application behavior under load.
+
+### Maintainability
+
+Keep test scenarios independent, reusable, and well organized to facilitate future maintenance.
+
+---
+
+## 11. Conclusion
+
+This practical case demonstrates an end-to-end QA Automation approach combining functional analysis, test design, API automation, regression testing, impact analysis, and continuous integration.
+
+Integrating Claude AI into the QA workflow helps accelerate test design and generation, improve coverage analysis, and support automated script reviews.
+
+Software quality is not only about automating test scenarios. It also requires designing meaningful tests, validating results, analyzing risks, and maintaining effective traceability throughout the software development lifecycle.
+
+**Technologies and tools:** Java · Maven · Karate · Jenkins · REST API · Git · Bitbucket · Jira/Xray · Gatling · Claude AI · CI/CD.
