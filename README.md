@@ -4,121 +4,64 @@
 
 ### SENIOR QA AUTOMATION
 
-**API Backend Testing · Test Automation · Java · Karate · CI/CD · AI-assisted Testing**
-
-Más de 12 años de experiencia en testing de software, combinando análisis funcional, diseño de pruebas y automatización.
-
-Me especializo en la automatización de pruebas de APIs Backend con Java, Maven y Karate, integrando las suites en pipelines CI/CD mediante Jenkins.
-
-Mi experiencia incluye el diseño y mantenimiento de suites automatizadas, validación de servicios REST, análisis de resultados, gestión de defectos y trazabilidad de pruebas con Jira/Xray.
-
-También incorporo herramientas de inteligencia artificial, como Claude y Claude Code, para apoyar el análisis de requisitos, la generación de escenarios y la mejora de la cobertura de pruebas.
-
-**Aprendizaje rápido y versatilidad:** aunque mi especialización actual es Backend, tengo una gran capacidad de adaptación y aprendizaje continuo. Puedo especializarme también en Frontend con la misma solidez, gracias a mi compromiso, responsabilidad, solidaridad y enfoque en resultados de alto rendimiento.
+***API Backend Testing · Java · Karate · CI/CD · AI-assisted Testing with Claude***
 
 </div>
 
+<i>Tengo más de 12 años de experiencia en testing de software, combinando análisis funcional, diseño de pruebas y automatización.</i><br>
+<sub>🇬🇧 <i>I have over 12 years of experience in software testing, combining functional analysis, test design and automation.</i></sub><br>
+<sub>🇫🇷 <i>J'ai plus de 12 ans d'expérience en test logiciel, entre analyse fonctionnelle, conception des tests et automatisation.</i></sub>
+
+<i>Automatizo APIs Backend con Java, Maven y Karate, integradas en pipelines Jenkins con trazabilidad en Jira/Xray.</i><br>
+<sub>🇬🇧 <i>I automate backend APIs with Java, Maven and Karate, integrated into Jenkins pipelines with Jira/Xray traceability.</i></sub><br>
+<sub>🇫🇷 <i>J'automatise des API backend avec Java, Maven et Karate, intégrées à des pipelines Jenkins avec traçabilité Jira/Xray.</i></sub>
+
+<i><b>Genero tests con Claude y Claude Code, y yo decido cuáles entran en el repositorio.</b></i><br>
+<sub>🇬🇧 <i>I generate tests with Claude and Claude Code, and I decide which ones go into the repository.</i></sub><br>
+<sub>🇫🇷 <i>Je génère des tests avec Claude et Claude Code, et c'est moi qui décide lesquels intègrent le dépôt.</i></sub>
+
+<i>Mi especialidad es el Backend, y aprendo rápido: estoy ampliando mi perfil hacia Frontend.</i><br>
+<sub>🇬🇧 <i>My speciality is backend, and I learn fast: I am expanding into frontend.</i></sub><br>
+<sub>🇫🇷 <i>Ma spécialité est le backend, et j'apprends vite : j'élargis mon profil vers le frontend.</i></sub>
+
 ---
 
-## 👋 Bienvenido/a a mi portfolio
+## 🧪 El ejemplo: API de cupones, con tests generados por Claude
+<sub>🇬🇧 The example: coupon API, with Claude-generated tests · 🇫🇷 L'exemple : API de coupons, tests générés par Claude</sub>
 
-Me alegra que hayas llegado hasta aquí. En este espacio comparto mi experiencia, conocimientos técnicos y ejemplos de trabajo relacionados con QA y Software Test Automation.
+```mermaid
+flowchart LR
+    A[1 Análisis] --> B[2 Claude + QA] --> C[3 Karate]
+    C --> D[4 Regresión] --> E[5 Jenkins + Xray]
+    style B fill:#d97757,color:#fff
+```
 
-El objetivo es mostrar mi enfoque de trabajo en calidad de software, con especial atención a la **automatización de APIs Backend**, desde el análisis de requisitos hasta la ejecución de pruebas y su integración en procesos de entrega continua.
-
-### 🔍 Áreas de especialización
-
-| Área | Experiencia |
+| Etapa<br><sub>🇬🇧 <i>Stage</i></sub><br><sub>🇫🇷 <i>Étape</i></sub> | Qué verás<br><sub>🇬🇧 <i>What you'll see</i></sub><br><sub>🇫🇷 <i>Ce que vous verrez</i></sub> |
 |---|---|
-| Backend API Testing | Automatización y validación de APIs REST. |
-| Test Automation | Java, Maven y Karate. |
-| CI/CD | Jenkins, pipelines y ejecución automatizada. |
-| Regression Testing | Diseño de estrategias y selección de pruebas según impacto. |
-| Test Management | Jira, Xray, trazabilidad y seguimiento de defectos. |
-| Performance Testing | Pruebas de carga y rendimiento con Gatling. |
-| AI-assisted Testing | Claude y Claude Code para diseño, generación y revisión de pruebas. |
-| Functional Testing | Análisis de requisitos, criterios de aceptación y diseño de casos de prueba. |
-| **Adaptabilidad** | **Aprendizaje rápido y capacidad para especializarme también en Frontend.** |
+| [1️⃣ Análisis](ejemplo/1-analisis.md)<br><sub>🇬🇧 <i>Analysis</i></sub><br><sub>🇫🇷 <i>Analyse</i></sub> | Criterios, contrato y riesgos.<br><sub>🇬🇧 <i>Criteria, contract and risks.</i></sub><br><sub>🇫🇷 <i>Critères, contrat et risques.</i></sub> |
+| [2️⃣ Generación con Claude](ejemplo/2-claude.md)<br><sub>🇬🇧 <i>Generation with Claude</i></sub><br><sub>🇫🇷 <i>Génération avec Claude</i></sub> | Prompt, escenarios y revisión QA.<br><sub>🇬🇧 <i>Prompt, scenarios and QA review.</i></sub><br><sub>🇫🇷 <i>Prompt, scénarios et revue QA.</i></sub> |
+| [3️⃣ Automatización](ejemplo/3-automatizacion.md)<br><sub>🇬🇧 <i>Automation</i></sub><br><sub>🇫🇷 <i>Automatisation</i></sub> | Proyecto Karate ejecutable.<br><sub>🇬🇧 <i>Runnable Karate project.</i></sub><br><sub>🇫🇷 <i>Projet Karate exécutable.</i></sub> |
+| [4️⃣ Regresión](ejemplo/4-regresion.md)<br><sub>🇬🇧 <i>Regression</i></sub><br><sub>🇫🇷 <i>Régression</i></sub> | Qué ejecutar según el cambio.<br><sub>🇬🇧 <i>What to run for each change.</i></sub><br><sub>🇫🇷 <i>Quoi exécuter selon le changement.</i></sub> |
+| [5️⃣ Jenkins y Xray](ejemplo/5-jenkins-xray.md)<br><sub>🇬🇧 <i>Jenkins and Xray</i></sub><br><sub>🇫🇷 <i>Jenkins et Xray</i></sub> | Pipeline y trazabilidad.<br><sub>🇬🇧 <i>Pipeline and traceability.</i></sub><br><sub>🇫🇷 <i>Pipeline et traçabilité.</i></sub> |
 
-### 💡 Habilidades personales
-
-| Habilidad | Descripción |
-|---|---|
-| Responsabilidad | Compromiso con la calidad y el cumplimiento de plazos. |
-| Compromiso | Dedicación y constancia en cada proyecto. |
-| Solidaridad | Trabajo en equipo y apoyo a compañeros. |
-| Alto rendimiento | Enfoque en resultados eficientes y efectivos. |
-| Aprendizaje rápido | Capacidad de adaptación a nuevas tecnologías y metodologías. |
-| Versatilidad | Especialización en Backend con proyección a Frontend. |
-
----
-
-## 🧪 Casos prácticos y ejemplos de automatización
-
-Los contenidos de este portfolio incluyen ejemplos técnicos e ilustrativos que permiten mostrar mi metodología de trabajo y la aplicación de diferentes técnicas de QA Automation.
-
-### API Backend Automation — Coupon Management
-
-Este caso práctico presenta un ejemplo ilustrativo de **automatización de pruebas de APIs Backend**, utilizando Karate, Java y Maven.
-
-El objetivo es mostrar cómo abordar la validación de servicios Backend mediante escenarios automatizados, verificaciones de respuestas HTTP, validaciones de estructuras JSON y reglas de negocio.
-
-El ejemplo incluye:
-
-- Análisis funcional y definición de criterios de aceptación.
-- Diseño de escenarios positivos, negativos y casos límite.
-- Automatización de endpoints REST con Karate.
-- Generación asistida de casos y scripts de prueba con Claude AI.
-- Estrategias de regresión y análisis de impacto de cambios.
-- Integración de pruebas automatizadas en Jenkins.
-- Gestión de resultados, reportes y defectos mediante Jira/Xray.
-
-**Importante:** se trata de un caso práctico ilustrativo desarrollado con fines demostrativos. Los endpoints, datos y contratos de API utilizados son ficticios y no representan información de sistemas productivos.
-
----
-
-## 🛠️ Tecnologías y herramientas
+Caso ilustrativo: los endpoints, datos y contratos son ficticios.<br>
+<sub>🇬🇧 <i>Illustrative case: endpoints, data and contracts are fictitious.</i></sub><br>
+<sub>🇫🇷 <i>Cas illustratif : les endpoints, données et contrats sont fictifs.</i></sub>
 
 <div align="center">
 
-**Backend API Automation**
-
-Java · Karate · Maven · REST API · JSON
-
-**Continuous Integration**
-
-Jenkins · CI/CD · Git · Bitbucket
-
-**Test Management**
-
-Jira · Xray · Test Plans · Test Executions
-
-**Performance & AI**
-
-Gatling · Claude AI · Claude Code
-
-**Frontend (aprendizaje en curso / proyección)**
-
-HTML · CSS · JavaScript · Selenium (en formación)
+### ▶️ [Empezar el recorrido](ejemplo/1-analisis.md)
+<sub>🇬🇧 Start the tour · 🇫🇷 Commencer la visite</sub>
 
 </div>
 
 ---
 
-## 🌐 Explore my portfolio
+## 🛠️ Tecnologías
+<sub>🇬🇧 Technologies · 🇫🇷 Technologies</sub>
 
-Puedes consultar el contenido en el idioma que prefieras:
+Java · Karate · Maven · REST API · JSON · Jenkins · Git · Bitbucket · Jira · Xray · Gatling · Claude · Claude Code
 
-- 🇪🇸 [Español](https://github.com/pautapia1/portfolio/blob/main/ES/Portfolio-ES.md) `ES`
-- 🇬🇧 [English](https://github.com/pautapia1/portfolio/blob/main/EN/Portfolio-EN.md) `EN`
-- 🇫🇷 [Français](https://github.com/pautapia1/portfolio/blob/main/FR/Portfolio-FR.md) `FR`
-
----
-
-<div align="center">
-
-**QA Automation | Backend API Testing | Continuous Quality**
-
-*Design · Automate · Validate · Improve*
-
-</div>
+En aprendizaje: HTML, CSS, JavaScript y Selenium.<br>
+<sub>🇬🇧 <i>Currently learning: HTML, CSS, JavaScript and Selenium.</i></sub><br>
+<sub>🇫🇷 <i>En cours d'apprentissage : HTML, CSS, JavaScript et Selenium.</i></sub>
